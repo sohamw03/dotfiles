@@ -107,6 +107,7 @@ ColumnLayout {
                     color: "transparent"
 
                     Text {
+                        renderType: Text.NativeRendering
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         width: parent.width - 5

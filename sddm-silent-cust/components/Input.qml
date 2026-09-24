@@ -94,6 +94,7 @@ Item {
             }
 
             Text {
+                renderType: Text.NativeRendering
                 id: placeholderLabel
                 anchors {
                     centerIn: parent

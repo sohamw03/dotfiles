@@ -29,6 +29,7 @@ ColumnLayout {
     }
 
     Text {
+        renderType: Text.NativeRendering
         id: noLayoutMessage
         Layout.preferredWidth: parent.width - 5
         text: "No keyboard layout could be found. This is a known issue with Wayland."
@@ -107,6 +108,7 @@ ColumnLayout {
                     Layout.fillWidth: true
 
                     Text {
+                        renderType: Text.NativeRendering
                         width: parent.width
                         text: Languages.getLabelFor(shortName)
                         visible: text && text.length > 0
@@ -118,6 +120,7 @@ ColumnLayout {
                     }
 
                     Text {
+                        renderType: Text.NativeRendering
                         width: parent.width
                         text: longName
                         color: index === currentLayoutIndex || mouseArea.containsMouse ? Config.menuAreaPopupsActiveContentColor : Config.menuAreaPopupsContentColor

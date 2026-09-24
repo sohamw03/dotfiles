@@ -12,6 +12,7 @@ Item {
         id: timePositioner
         spacing: Config.dateMarginTop
         Text {
+            renderType: Text.NativeRendering
             id: time
             visible: Config.clockDisplay
             font.pixelSize: Config.clockFontSize * Config.generalScale
@@ -34,6 +35,7 @@ Item {
         }
 
         Text {
+            renderType: Text.NativeRendering
             id: date
             Layout.alignment: Config.clockAlign === "left" ? Qt.AlignLeft : (Config.clockAlign === "right" ? Qt.AlignRight : Qt.AlignHCenter)
             visible: Config.dateDisplay
@@ -109,6 +111,7 @@ Item {
         }
 
         Text {
+            renderType: Text.NativeRendering
             id: lockMessage
             Layout.alignment: Config.lockMessageAlign === "left" ? Qt.AlignLeft : (Config.lockMessageAlign === "right" ? Qt.AlignRight : Qt.AlignHCenter)
             font.pixelSize: Config.lockMessageFontSize * Config.generalScale

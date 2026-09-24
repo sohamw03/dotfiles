@@ -151,6 +151,7 @@ Rectangle {
             visible: shouldShow
             delay: 300
             contentItem: Text {
+                renderType: Text.NativeRendering
                 font.family: Config.tooltipsFontFamily
                 font.pixelSize: Config.tooltipsFontSize * Config.generalScale
                 text: avatar.tooltipText

@@ -243,6 +243,8 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 -- hl.env("NVD_BACKEND", "direct")
 hl.env("GDK_SCALE", "1")
 hl.env("FREETYPE_PROPERTIES", "truetype:interpreter-version=35 cff:no-stem-darkening=1 autofitter:no-stem-darkening=1")
+hl.env("WINFONT_TEXT_CONTRAST", "0.25")
+hl.env("LD_PRELOAD", "/home/soham/.local/lib/winfont/libwinfont-lcd.so")
 hl.env("GTK_USE_PORTAL", "1")
 
 -----------------------

@@ -145,6 +145,7 @@ Item {
             visible: false
 
             Text {
+                renderType: Text.NativeRendering
                 id: noUsersMessage
                 anchors {
                     top: parent.top
@@ -264,6 +265,7 @@ Item {
             }
 
             Text {
+                renderType: Text.NativeRendering
                 id: activeUserName
                 font.family: Config.usernameFontFamily
                 font.weight: Config.usernameFontWeight
@@ -376,6 +378,7 @@ Item {
             }
 
             Text {
+                renderType: Text.NativeRendering
                 id: loginMessage
                 property bool capslockWarning: false
                 font.pixelSize: Config.warningMessageFontSize * Config.generalScale

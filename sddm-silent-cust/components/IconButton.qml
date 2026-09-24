@@ -165,6 +165,7 @@ Item {
         }
 
         Text {
+            renderType: Text.NativeRendering
             id: buttonLabel
             Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
             Layout.fillWidth: true
@@ -214,6 +215,7 @@ Item {
             delay: 300
 
             contentItem: Text {
+                renderType: Text.NativeRendering
                 font.family: Config.tooltipsFontFamily
                 font.pixelSize: Config.tooltipsFontSize * Config.generalScale
                 text: iconButton.tooltipText

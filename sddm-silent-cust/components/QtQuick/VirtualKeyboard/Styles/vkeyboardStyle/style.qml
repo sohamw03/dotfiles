@@ -144,6 +144,7 @@ KeyboardStyle {
                 radius: parent.radius
             }
             Text {
+                renderType: Text.NativeRendering
                 id: keySmallText
                 text: control.smallText
                 visible: control.smallTextVisible
@@ -165,6 +166,7 @@ KeyboardStyle {
                 anchors.margins: keyContentMargin / 3
             }
             Text {
+                renderType: Text.NativeRendering
                 id: keyText
                 text: control.displayText
                 color: keyTextColor
@@ -450,6 +452,7 @@ KeyboardStyle {
                 antialiasing: true
             }
             Text {
+                renderType: Text.NativeRendering
                 id: enterKeyText
                 visible: text.length !== 0
                 text: control.actionId !== EnterKeyAction.None ? control.displayText : ""
@@ -733,6 +736,7 @@ KeyboardStyle {
                 radius: parent.radius
             }
             Text {
+                renderType: Text.NativeRendering
                 id: spaceKeyText
                 text: Qt.locale(InputContext.locale).nativeLanguageName
                 color: keyTextColor
@@ -803,6 +807,7 @@ KeyboardStyle {
                 radius: parent.radius
             }
             Text {
+                renderType: Text.NativeRendering
                 id: symbolKeyText
                 text: control.displayText
                 color: keyTextColor
@@ -879,6 +884,7 @@ KeyboardStyle {
                 radius: parent.radius
             }
             Text {
+                renderType: Text.NativeRendering
                 id: modeKeyText
                 text: control.displayText
                 color: keyTextColor
@@ -1034,6 +1040,7 @@ KeyboardStyle {
             readonly property int smallTextHeight: Math.round(height / 3)
             readonly property int smallTextMargin: Math.round(3 * scaleHint)
             Text {
+                renderType: Text.NativeRendering
                 id: characterPreviewText
                 color: popupTextColor
                 text: characterPreview.text
@@ -1050,6 +1057,7 @@ KeyboardStyle {
                 }
             }
             Text {
+                renderType: Text.NativeRendering
                 color: popupTextColor
                 text: characterPreview.flickLeft
                 visible: characterPreview.flickKeysVisible
@@ -1068,6 +1076,7 @@ KeyboardStyle {
                 }
             }
             Text {
+                renderType: Text.NativeRendering
                 color: popupTextColor
                 text: characterPreview.flickTop
                 visible: characterPreview.flickKeysVisible
@@ -1086,6 +1095,7 @@ KeyboardStyle {
                 }
             }
             Text {
+                renderType: Text.NativeRendering
                 color: popupTextColor
                 text: characterPreview.flickRight
                 visible: characterPreview.flickKeysVisible
@@ -1104,6 +1114,7 @@ KeyboardStyle {
                 }
             }
             Text {
+                renderType: Text.NativeRendering
                 color: popupTextColor
                 text: characterPreview.flickBottom
                 visible: characterPreview.flickKeysVisible
@@ -1139,6 +1150,7 @@ KeyboardStyle {
         width: alternateKeysListItemWidth
         height: alternateKeysListItemHeight
         Text {
+            renderType: Text.NativeRendering
             id: listItemText
             text: model.text
             color: popupTextColor
@@ -1184,6 +1196,7 @@ KeyboardStyle {
         id: selectionListItem
         width: Math.round(selectionListLabel.width + selectionListLabel.anchors.leftMargin * 2)
         Text {
+            renderType: Text.NativeRendering
             id: selectionListLabel
             anchors.left: parent.left
             anchors.leftMargin: Math.round((compactSelectionList ? 50 : 140) * scaleHint)
@@ -1274,6 +1287,7 @@ KeyboardStyle {
                 radius: 5
             }
             Text {
+                renderType: Text.NativeRendering
                 id: hwrInputModeIndicator
                 visible: control.patternRecognitionMode === InputEngine.PatternRecognitionMode.Handwriting
                 text: {
@@ -1410,6 +1424,7 @@ KeyboardStyle {
         width: popupListLabel.width + popupListLabel.anchors.leftMargin * 2
         height: popupListLabel.height + popupListLabel.anchors.topMargin * 2
         Text {
+            renderType: Text.NativeRendering
             id: popupListLabel
             anchors.left: parent.left
             anchors.top: parent.top
@@ -1476,6 +1491,7 @@ KeyboardStyle {
         width: languageNameTextMetrics.width * 17
         height: languageNameTextMetrics.height + languageListLabel.anchors.topMargin + languageListLabel.anchors.bottomMargin
         Text {
+            renderType: Text.NativeRendering
             id: languageListLabel
             anchors.left: parent.left
             anchors.top: parent.top

@@ -76,6 +76,7 @@ Item {
     }
 
     Text {
+        renderType: Text.NativeRendering
         id: spinnerText
         visible: Config.spinnerDisplayText
         text: Config.spinnerText
