@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LocalSend
+GenericName=An open source cross-platform alternative to AirDrop
+Icon=localsend
+Exec=env WINFONT_FORCE_HINT=1 localsend %U
+StartupWMClass=org.localsend.localsend_app
+Categories=GTK;FileTransfer;Utility;
+Keywords=Sharing;LAN;Files;
+StartupNotify=true

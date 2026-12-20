@@ -1,47 +1,33 @@
-# Dotfiles
+# dotfiles
 
-This repository contains my personal configuration files for bash. These dotfiles help to set up a consistent development environment across different systems.
+Personal Arch Linux + Hyprland + Noctalia (stock `quickshell`) dotfiles.
 
-## Files Included
+## Clone
 
-- **.profile**: Executed by the command interpreter for login shells. Includes `.bashrc` if it exists and sets the PATH to include user's private bin directories.
-- **.bashrc**: Executed by bash for non-login shells. Configures bash history, prompt, and enables color support for `ls` and other commands.
+```sh
+git clone --recurse-submodules https://github.com/sohamw03/dotfiles.git ~/dotfiles
+```
 
-## Installation
+## Install (Arch Linux)
 
-To use these configuration files, follow these steps:
+Run as a regular user with `sudo` privileges:
 
-1. Clone the repository to your home directory:
-   ```sh
-   git clone https://github.com/sohamw03/dotfiles.git ~/dotfiles
-   ```
+```sh
+bash ~/dotfiles/install_arch.sh
+bash ~/dotfiles/install_arch.hyprland.sh
+```
 
-2. Backup your existing dotfiles:
-   ```sh
-   mv ~/.profile ~/.profile_backup
-   mv ~/.bashrc ~/.bashrc_backup
-   ```
+`install_arch.sh` installs `paru`, core CLI tools, initializes the `shell` submodule (`sohamw03/noctalia-shell`), clones `sohamw03/neovim` into `arch.config/nvim/`, links root dotfiles, `arch.config/*`, and `arch_local_share_applications/*.desktop`, runs `mise install`, and builds `windows-font-lab` (`~/.local/lib/winfont/libwinfont-lcd.so`).
 
-3. Create symbolic links to the new dotfiles:
-   ```sh
-   ln -s ~/dotfiles/.profile ~/.profile
-   ln -s ~/dotfiles/.bashrc ~/.bashrc
-   ```
+`install_arch.hyprland.sh` installs Hyprland, stock `quickshell`, SDDM, Ghostty, PipeWire/EasyEffects, fonts, and configures SDDM/Plymouth/GRUB.
 
-4. Reload your shell:
-   ```sh
-   source ~/.profile
-   source ~/.bashrc
-   ```
+## Manual / Host-Specific Extras
 
-## Usage
-
-These dotfiles will automatically configure your bash environment upon login or when opening a new terminal session. You can customize them further by editing the files in the repository.
-
-## Contributions
-
-Feel free to fork the repository and submit pull requests with improvements or additional configurations.
+- **EasyEffects presets:** copy `audio/easyeffects/*` into `~/.local/share/easyeffects/`.
+- **Fonts:** proprietary Segoe UI fonts are not committed; see `windows-font-lab/README.md`.
+- **Optional themes:** `sddm-silent-cust/` and `etc_grub/`.
+- **Custom Cargo CLIs:** `wifui`, `playpnp`, `streamcal` (used by `.desktop` files / `.zshrc` alias).
 
 ## License
 
-This repository is licensed under the Apache 2.0 License.
+Apache 2.0

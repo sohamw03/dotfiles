@@ -108,6 +108,10 @@ ln -sfn "$DOTFILES_DIR/.oh-my-posh-themes" "$HOME/.oh-my-posh-themes"
 /usr/bin/env bash "$DOTFILES_DIR/arch_local_share_applications/link.sh"
 echo "Symlinks created."
 
+# --- Enable user services ---
+systemctl --user daemon-reload || true
+systemctl --user enable --now tailreceive.service || true
+
 # --- Runtimes & CLI tools (via mise config.toml) ---
 mise install
 

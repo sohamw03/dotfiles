@@ -1,0 +1,156 @@
+{
+    "output": {
+        "blocklist": [],
+        "equalizer#0": {
+            "balance": 0.0,
+            "bypass": false,
+            "input-gain": 0.0,
+            "left": {
+                "band0": {
+                    "frequency": 32.0,
+                    "gain": 1.5,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band1": {
+                    "frequency": 64.0,
+                    "gain": 2.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band2": {
+                    "frequency": 125.0,
+                    "gain": 0.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band3": {
+                    "frequency": 250.0,
+                    "gain": -3.5,
+                    "mode": "Bell",
+                    "q": 1.2
+                },
+                "band4": {
+                    "frequency": 500.0,
+                    "gain": -1.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band5": {
+                    "frequency": 1000.0,
+                    "gain": 1.5,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band6": {
+                    "frequency": 2000.0,
+                    "gain": 2.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band7": {
+                    "frequency": 4000.0,
+                    "gain": -1.5,
+                    "mode": "Bell",
+                    "q": 1.4
+                },
+                "band8": {
+                    "frequency": 8000.0,
+                    "gain": 1.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band9": {
+                    "frequency": 16000.0,
+                    "gain": 0.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                }
+            },
+            "mode": "IIR",
+            "num-bands": 10,
+            "output-gain": -1.5,
+            "right": {
+                "band0": {
+                    "frequency": 32.0,
+                    "gain": 1.5,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band1": {
+                    "frequency": 64.0,
+                    "gain": 2.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band2": {
+                    "frequency": 125.0,
+                    "gain": 0.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band3": {
+                    "frequency": 250.0,
+                    "gain": -3.5,
+                    "mode": "Bell",
+                    "q": 1.2
+                },
+                "band4": {
+                    "frequency": 500.0,
+                    "gain": -1.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band5": {
+                    "frequency": 1000.0,
+                    "gain": 1.5,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band6": {
+                    "frequency": 2000.0,
+                    "gain": 2.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band7": {
+                    "frequency": 4000.0,
+                    "gain": -1.5,
+                    "mode": "Bell",
+                    "q": 1.4
+                },
+                "band8": {
+                    "frequency": 8000.0,
+                    "gain": 1.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                },
+                "band9": {
+                    "frequency": 16000.0,
+                    "gain": 0.0,
+                    "mode": "Bell",
+                    "q": 1.0
+                }
+            },
+            "split-channels": false
+        },
+        "limiter#0": {
+            "algebric-sidechain": false,
+            "attack": 5.0,
+            "bypass": false,
+            "input-gain": 0.0,
+            "lookahead": 5.0,
+            "mode": "Herm Thin",
+            "output-gain": 0.0,
+            "oversampling": "None",
+            "release": 20.0,
+            "sidechain-preamp": 0.0,
+            "stereo-link": 100.0,
+            "threshold": -1.0
+        },
+        "plugins_order": [
+            "equalizer#0",
+            "limiter#0"
+        ]
+    }
+}
