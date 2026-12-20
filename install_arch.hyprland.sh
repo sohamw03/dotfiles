@@ -3,7 +3,6 @@
 currdir=$(pwd)
 paru -Syu --noconfirm --needed \
     hyprland \
-    xdg-desktop-portal-hyprland \
     sddm \
     kitty \
     ghostty \
@@ -12,7 +11,6 @@ paru -Syu --noconfirm --needed \
     hyprpolkitagent \
     uwsm-git \
     hypridle \
-    hyprlock \
     hyprpaper \
     hyprsunset \
     hyprshot \
@@ -27,6 +25,18 @@ paru -Syu --noconfirm --needed \
     sddm-silent-theme \
     mako \
     cliphist \
+    wl-clipboard \
+    grim \
+    slurp \
+    jq \
+    libnotify \
+    playerctl \
+    cine \
+    qt6ct \
+    bluez \
+    bluez-utils \
+    power-profiles-daemon \
+    accountsservice \
     nwg-look \
     gnome-themes-extra \
     xdg-desktop-portal-gtk \
@@ -38,11 +48,13 @@ paru -Syu --noconfirm --needed \
     pamixer \
     gazelle-tui \
     loupe \
-    proton-vpn-cli \
+    proton-vpn-gtk-app \
     google-chrome \
     brave-bin \
     ttf-hack-nerd \
     ttf-ms-fonts \
+    consolas-font \
+    ttf-gelasio \
     noto-fonts \
     noto-fonts-extra \
     noto-fonts-emoji \
@@ -63,18 +75,21 @@ paru -Syu --noconfirm --needed \
     calf \
     xdotool \
     hyprpicker \
-    tensaku
+    tensaku-bin
 
-# proton-vpn-gtk-app \
 # waybar
 
-paru -S gnome-bluetooth --nocheck --noconfirm
-paru -S blueberry-wayland --noconfirm
+paru -S --needed --nocheck --noconfirm gnome-bluetooth
+paru -S --needed --noconfirm blueberry-wayland
 
 sudo systemctl enable --now swayosd-libinput-backend.service
+sudo systemctl enable --now NetworkManager.service
+sudo systemctl enable --now bluetooth.service
+sudo systemctl enable --now power-profiles-daemon.service
+sudo systemctl enable --now tailscaled.service
 sudo systemctl enable sddm
-sudo systemctl --user enable --now pipewire wireplumber pipewire-pulse
-sudo systemctl --user enable --now hyprpolkitagent.service
+systemctl --user enable --now pipewire wireplumber pipewire-pulse || true
+systemctl --user enable --now hyprpolkitagent.service || true
 # sudo systemctl --user enable --now waybar.service
 # sudo systemctl --user enable --now hyprpaper.service
 
@@ -165,15 +180,6 @@ Restart=always
 [Install]
 Alias=display-manager.service
 EOF
-sudo mkdir -p /etc/systemd/system/plymouth-quit.service.d
-sudo tee /etc/systemd/system/plymouth-quit.service.d/wait-for-sddm.conf >/dev/null <<'EOF'
-[Unit]
-After=sddm.service
-[Service]
-ExecStart=
-ExecStart=-/usr/bin/plymouth quit --retain-splash
-EOF
-sudo systemctl daemon-reload
 
 # Step 4: hold Plymouth until greeter actually appears, not just sddm process start.
 # sddm process starts ~28s but greeter paints ~59s. Poll for sddm-greeter then quit.
@@ -190,6 +196,7 @@ done
 exec /usr/bin/plymouth quit --retain-splash
 EOF
 sudo chmod +x /usr/local/bin/plymouth-quit-after-greeter.sh
+sudo mkdir -p /etc/systemd/system/plymouth-quit.service.d
 sudo tee /etc/systemd/system/plymouth-quit.service.d/wait-for-sddm.conf >/dev/null <<'EOF'
 [Unit]
 After=sddm.service
@@ -204,7 +211,6 @@ sudo systemctl daemon-reload
 # plymouth hook already includes hexagon_alt + plymouthd.conf in the image.
 sudo sed -i 's/^GRUB_GFXMODE=.*/GRUB_GFXMODE=1920x1080/' /etc/default/grub
 sudo mkinitcpio -P
-sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 # GRUB: keep 'Windows 11' label + icon while leaving os-prober enabled.
 # dedsec/icons/ only has windows11.png, so the os-prober default name
