@@ -8,8 +8,12 @@ unset is_cd
 
 # Default settings
 editor="nvim"
-proj_file="/home/soham/CODE/proj.txt"
+proj_file="$HOME/CODE/proj.txt"
 is_cd=false
+if [ ! -f "$proj_file" ]; then
+    mkdir -p "$(dirname "$proj_file")"
+    touch "$proj_file"
+fi
 
 # Parse arguments
 while [ $# -gt 0 ]; do

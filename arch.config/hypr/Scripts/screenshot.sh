@@ -11,7 +11,7 @@
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 OUTPUT_DIR="$HOME/Pictures/Screenshots"
 SHOT_EDITOR="${SCREENSHOT_EDITOR:-tensaku-edit}"
-QS_IPC=(qs -p /home/soham/dotfiles/shell ipc call)
+QS_IPC=(qs -p "$HOME/dotfiles/shell" ipc call)
 MODE="${1:-smart}"
 
 mkdir -p "$OUTPUT_DIR"

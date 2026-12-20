@@ -26,10 +26,11 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
+local home = os.getenv("HOME") or ""
 local terminal = "ghostty"
 local fileManager = "nautilus"
 local menu = "vicinae toggle"
-local qs_ipc = "qs -p /home/soham/dotfiles/shell ipc call"
+local qs_ipc = "qs -p " .. home .. "/dotfiles/shell ipc call"
 local cursorTheme = "Adwaita"
 local cursorSize = "24"
 
@@ -205,10 +206,9 @@ end
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-	hl.exec_cmd("xrdb ~/.Xresources")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
 	hl.exec_cmd("hyprctl setcursor " .. cursorTheme .. " " .. cursorSize)
-	hl.exec_cmd("uwsm app -- qs -p /home/soham/dotfiles/shell")
+	hl.exec_cmd("uwsm app -- qs -p " .. home .. "/dotfiles/shell")
 	-- hl.exec_cmd("uwsm app -- mako &")
 	hl.exec_cmd("uwsm app -- vicinae server &")
 	-- hl.exec_cmd("uwsm app -- jamesdsp -t")
@@ -217,8 +217,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("uwsm app -- wl-paste --type text --watch cliphist store &")
 	hl.exec_cmd("uwsm app -- wl-paste --type image --watch cliphist store &")
 	hl.exec_cmd("uwsm app -- gnome-keyring-daemon --start --components=secrets &")
-	hl.exec_cmd("~/.config/hypr/dynamic-borders.sh") --TODO:
-	-- hl.exec_cmd("uwsm app -- bash /home/soham/dotfiles/binomarchy/omarchy-toggle-nightlight &") --TODO:
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 end)
@@ -244,7 +242,12 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("GDK_SCALE", "1")
 hl.env("FREETYPE_PROPERTIES", "truetype:interpreter-version=35 cff:no-stem-darkening=1 autofitter:no-stem-darkening=1")
 hl.env("WINFONT_TEXT_CONTRAST", "0.25")
-hl.env("LD_PRELOAD", "/home/soham/.local/lib/winfont/libwinfont-lcd.so")
+local winfont_so = home .. "/.local/lib/winfont/libwinfont-lcd.so"
+local winfont_f = io.open(winfont_so, "r")
+if winfont_f then
+	winfont_f:close()
+	hl.env("LD_PRELOAD", winfont_so)
+end
 hl.env("GTK_USE_PORTAL", "1")
 
 -----------------------
@@ -755,7 +758,7 @@ hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("sh -c 'hyprctl reload; sleep 1; " 
 -- Omarchy-style grim+slurp screenshots: night light suppressed during capture,
 -- preview notification offers Tensaku edit. Modes: smart (drag or click a
 -- window), windows (snap to window/monitor), fullscreen (focused monitor).
-local screenshot = "/home/soham/.config/hypr/Scripts/screenshot.sh"
+local screenshot = home .. "/.config/hypr/Scripts/screenshot.sh"
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " smart"))
 hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " windows"))
 hl.bind("SUPER + SHIFT + bracketleft", hl.dsp.exec_cmd(screenshot .. " fullscreen"))

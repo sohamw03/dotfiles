@@ -100,8 +100,7 @@ pr() { source ~/dotfiles/pr.sh "$@" }
 rg() { command rg --json "$@" | delta }
 
 # ---------------- PATH ---------------- #
-export PATH=$PATH:/home/soham/.local/bin
-export PATH=$PATH:/snap/bin
+export PATH="$PATH:$HOME/.local/bin"
 export PATH=$PATH:$HOME/go/bin
 eval "$(mise env -s zsh go)"
 export PATH="$HOME/.bun/bin:$PATH"
@@ -134,7 +133,7 @@ zle -N fzf_edit_file
 bindkey '^f' fzf_edit_file
 
 # ---------------- OhMyPosh ---------------- #
-# eval "$(oh-my-posh init zsh --config /home/soham/.oh-my-posh-themes/catppuccin_mocha.omp.json)"
+# eval "$(oh-my-posh init zsh --config "$HOME/.oh-my-posh-themes/catppuccin_mocha.omp.json")"
 
 # ---------------- starship ---------------- #
 eval "$(starship init zsh)"

@@ -53,7 +53,7 @@ adjust-cell-height = -10%
 confirm-close-surface = false
 
 # Theme
-theme = /home/soham/.config/ghostty/themes/Elemental
+theme = Elemental
 
 # Prefix / ader configuration
 # Note: Ghostty prefix sequences wait indefinitely for the next key

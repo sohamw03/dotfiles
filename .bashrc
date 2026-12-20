@@ -130,7 +130,7 @@ function bt() {
     sudo brightnessctl set $1%
 }
 
-export PATH=$PATH:/home/soham/.local/bin
+export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:/opt/nvim-linux64/bin"
 
 # FzF
@@ -163,8 +163,9 @@ export PATH=$PATH:$HOME/go/bin
 eval "$(mise env -s bash go)"
 
 # OhMyPosh
-export PATH=$PATH:/home/test/bin
-eval "$(oh-my-posh init bash --config /home/soham/.oh-my-posh-themes/catppuccin_mocha.omp.json)"
+if command -v oh-my-posh >/dev/null 2>&1; then
+    eval "$(oh-my-posh init bash --config "$HOME/.oh-my-posh-themes/catppuccin_mocha.omp.json")"
+fi
 
 # Tmux | Attach to new or existing tmux session
 if [ -n "$PS1" ] && [ -z "$TMUX" ]; then
