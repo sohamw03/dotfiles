@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LAB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+FONT_FILE="$LAB_DIR/fonts/Segoe-UI-Variable-Static-Small.ttf"
+CRISP_FONT="$LAB_DIR/fonts/Segoe-UI-Variable-Small-Crisp-Regular.ttf"
+HOOK="$LAB_DIR/lib/libwinfont-lcd.so"
+CONFIG="$LAB_DIR/config/win11.conf"
+
+usage() {
+    cat <<EOF
+Usage: ${0##*/} [command ...]
+       ${0##*/} --current [command ...]
+
+The default launches one canonical Windows-style profile for every app:
+  - Segoe UI Variable Small Crisp for UI sans text
+  - Times New Roman 7.00 for generic serif text
+  - explicit application fonts are preserved
+  - native hinting, RGB LCD, balanced ClearType filtering
+  - coverage contrast for clean stems in every FreeType-rendered font
+  - no LucidGlyph rules and no changes to your existing dotfiles
+
+Use --current only as a rollback control.
+EOF
+}
+
+case "${1:-}" in
+    -h|--help|help)
+        usage
+        exit 0
+        ;;
+    --current|current)
+        shift
+        exec "$@"
+        ;;
+    win11)
+        # Keep the old explicit spelling working, but there is only one profile.
+        shift
+        ;;
+esac
+
+if [[ $# -eq 0 ]]; then
+    usage >&2
+    exit 64
+fi
+
+if [[ ! -f "$FONT_FILE" ]]; then
+    printf 'Windows font payload is missing. Run: make -C %q fonts\n' "$LAB_DIR" >&2
+    exit 69
+fi
+if [[ ! -f "$CRISP_FONT" ]]; then
+    make -s -C "$LAB_DIR" crisp-fonts
+fi
+if [[ ! -f "$HOOK" || "$LAB_DIR/src/winfont_lcd.c" -nt "$HOOK" ]]; then
+    make -s -C "$LAB_DIR" "$HOOK"
+fi
+
+# The balanced filter is the canonical approximation to Windows ClearType.
+# Callers can override it for experiments without changing the saved profile.
+weights=${WINFONT_LCD_WEIGHTS:-0,85,86,85,0}
+contrast=${WINFONT_TEXT_CONTRAST:-0.25}
+preload=$HOOK
+if [[ -n ${LD_PRELOAD:-} ]]; then
+    preload="$HOOK:$LD_PRELOAD"
+fi
+
+# v40 is FreeType's closest interpreter mode to modern ClearType. Native
+# TrueType hints remain enabled; only fallback/autofitter stem darkening is on.
+freetype_properties=${WINFONT_FREETYPE_PROPERTIES:-"truetype:interpreter-version=40 autofitter:no-stem-darkening=0 cff:no-stem-darkening=0 type1:no-stem-darkening=0 t1cid:no-stem-darkening=0"}
+
+exec env \
+    FONTCONFIG_FILE="$CONFIG" \
+    FONTCONFIG_PATH="$LAB_DIR/config" \
+    WINFONT_PROFILE=win11 \
+    FREETYPE_PROPERTIES="$freetype_properties" \
+    WINFONT_LCD_WEIGHTS="$weights" \
+    WINFONT_TEXT_CONTRAST="$contrast" \
+    WINFONT_ALLOW_COLOR_FRINGE=0 \
+    QT_NO_SYNTHESIZED_BOLD=1 \
+    GDK_SCALE=1 \
+    GDK_DPI_SCALE=1 \
+    QT_SCALE_FACTOR=1 \
+    LD_PRELOAD="$preload" \
+    "$@"

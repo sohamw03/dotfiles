@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+LAB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+FONT_FILE="$LAB_DIR/fonts/Segoe-UI-Variable-Static-Small.ttf"
+CRISP_FONT="$LAB_DIR/fonts/Segoe-UI-Variable-Small-Crisp-Regular.ttf"
+HOOK="$LAB_DIR/lib/libwinfont-lcd.so"
+status=0
+
+section() { printf '\n== %s ==\n' "$1"; }
+section "Environment"
+printf 'FreeType: %s\n' "$(pkg-config --modversion freetype2 2>/dev/null || printf unknown)"
+printf 'Fontconfig: %s\n' "$(fc-match --version 2>&1 | awk '{print $3}')"
+printf 'Hyprland: %s\n' "$(hyprctl version 2>/dev/null | awk 'NR == 1 {print $2}')"
+printf 'Chrome: %s\n' "$(google-chrome-stable --version 2>/dev/null || google-chrome --version 2>/dev/null || chromium --version 2>/dev/null || printf 'not found')"
+printf 'LucidGlyph installed: %s\n' "$(pacman -Q lucidglyph 2>/dev/null || printf no)"
+printf 'Desktop FREETYPE_PROPERTIES: %s\n' "$(tr '\0' '\n' < "/proc/$(pgrep -x Hyprland | head -n1)/environ" 2>/dev/null | sed -n 's/^FREETYPE_PROPERTIES=//p' | head -n1)"
+
+section "Canonical profile"
+if [[ -f "$FONT_FILE" ]]; then printf 'Segoe UI Variable payload: present\n'; else printf 'Segoe UI Variable payload: MISSING\n'; status=1; fi
+if [[ -f "$CRISP_FONT" ]]; then printf 'Crisp local instances: present\n'; else printf 'Crisp local instances: MISSING\n'; status=1; fi
+if [[ -f "$HOOK" ]]; then printf 'FreeType hook: built\n'; else printf 'FreeType hook: MISSING\n'; status=1; fi
+printf 'system-ui -> %s\n' "$($LAB_DIR/bin/winfont fc-match -f '%{family}|%{style}|%{file}\n' 'system-ui:size=12')"
+printf 'serif     -> %s\n' "$($LAB_DIR/bin/winfont fc-match -f '%{family}|%{style}|%{file}\n' 'serif:size=12')"
+printf 'explicit  -> %s\n' "$($LAB_DIR/bin/winfont fc-match -f '%{family}|%{style}|%{file}\n' 'JetBrains Mono Nerd Font')"
+printf 'hook env  -> %s\n' "$($LAB_DIR/bin/winfont sh -c 'printf "%s" "$FREETYPE_PROPERTIES"')"
+printf 'contrast  -> %s\n' "$($LAB_DIR/bin/winfont sh -c 'printf "%s" "$WINFONT_TEXT_CONTRAST"')"
+
+section "Scope"
+printf '%s\n' \
+  'The profile is opt-in and affects only launched process trees.' \
+  'Chrome uses Fontations; the FreeType hook does not control Chrome masks.' \
+  'GTK4/Qt apps may still use grayscale AA when their surface is translucent.' \
+  'No existing dotfiles or system packages were modified.'
+
+exit "$status"

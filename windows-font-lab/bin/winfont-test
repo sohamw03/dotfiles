@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LAB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+profile=win11
+if [[ ${1:-} == win11 ]]; then
+    shift
+elif [[ ${1:-} == current || ${1:-} == --current ]]; then
+    profile=current
+    shift
+elif [[ ${1:-} == -h || ${1:-} == --help ]]; then
+    printf 'Usage: %s [win11|current] [browser arguments...]\n' "${0##*/}"
+    exit 0
+fi
+
+browser=${WINFONT_TEST_BROWSER:-}
+if [[ -z "$browser" ]]; then
+    for candidate in google-chrome-stable google-chrome chromium chromium-browser; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            browser=$candidate
+            break
+        fi
+    done
+fi
+if [[ -z "$browser" ]]; then
+    printf 'No supported Chromium browser found. Set WINFONT_TEST_BROWSER.\n' >&2
+    exit 69
+fi
+
+cache_root=${XDG_CACHE_HOME:-$HOME/.cache}
+if [[ "$profile" == win11 ]]; then
+    profile_dir="$cache_root/windows-font-lab/chrome/canonical"
+else
+    profile_dir="$cache_root/windows-font-lab/chrome/current"
+fi
+page="file://$LAB_DIR/test/index.html?profile=$profile"
+mkdir -p -- "$profile_dir"
+
+if [[ "$profile" == current ]]; then
+    browser_flags=(
+        --disable-lcd-text
+        --disable-font-subpixel-positioning
+    )
+else
+    browser_flags=(
+        --enable-lcd-text
+        --enable-prefer-compositing-to-lcd-text
+        --force-device-scale-factor=1.0
+        --text-gamma=0.0
+        --text-contrast=1.0
+    )
+fi
+
+exec "$LAB_DIR/bin/winfont" "$profile" "$browser" \
+    --user-data-dir="$profile_dir" \
+    --no-first-run \
+    --no-default-browser-check \
+    --disable-default-apps \
+    --disable-extensions \
+    --force-color-profile=srgb \
+    --app="$page" \
+    --window-size=1180,820 \
+    "${browser_flags[@]}" \
+    "$@"

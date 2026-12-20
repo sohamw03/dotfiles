@@ -49,7 +49,7 @@ paru -Syu --noconfirm --needed \
     wlsunset \
     qt5-wayland \
     qt6-wayland \
-    noctalia-shell \
+    quickshell \
     brightnessctl \
     imagemagick \
     cava \

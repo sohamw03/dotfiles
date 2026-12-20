@@ -1,0 +1,15 @@
+# Locally fetched proprietary Microsoft fonts and license
+/fonts/*.ttf
+/fonts/EULA.txt
+/fonts/source.zip
+
+# Build and runtime output
+/build/
+/lib/
+/cache/
+__pycache__/
+
+# Local visual references
+/reference/*.png
+/reference/*.jpg
+/reference/*.jpeg

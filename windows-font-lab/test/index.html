@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Font Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI Variable Static Small Crisp", "Segoe UI Variable Static Small", system-ui, sans-serif;
+      font-synthesis: none;
+      font-optical-sizing: auto;
+      background: #07111f;
+      color: #f7f9fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 1000px; background: #07111f; }
+    header { display: flex; align-items: baseline; gap: 16px; padding: 24px 32px 16px; border-bottom: 1px solid #243247; }
+    h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+    .profile { color: #9fb2ca; font: 400 12px/16px system-ui, sans-serif; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 32px 48px; }
+    section { min-height: 650px; padding: 26px 30px; border: 1px solid #2d3b51; border-radius: 8px; background: #242e3f; }
+    section.light { color: #172033; background: #f4f7fb; border-color: #d6deea; }
+    h2 { margin: 0 0 20px; font-size: 14px; line-height: 20px; font-weight: 600; }
+    h3 { margin: 28px 0 8px; font: 600 16px/22px "Times New Roman", Times, serif; }
+    .row { display: grid; grid-template-columns: 78px 1fr; align-items: baseline; min-height: 40px; border-top: 1px solid rgba(127,148,178,.2); }
+    .row:first-of-type { border-top: 0; }
+    .label { color: #8fa5bf; font: 400 11px/16px system-ui, sans-serif; }
+    .light .label { color: #63728a; }
+    .sans12 { font: 400 12px/16px "Segoe UI Variable Static Small Crisp", system-ui, sans-serif; }
+    .sans14 { font: 400 14px/20px "Segoe UI Variable Static Small Crisp", system-ui, sans-serif; }
+    .sans16 { font: 400 16px/22px "Segoe UI Variable Static Small Crisp", system-ui, sans-serif; }
+    .serif12 { font: 400 12px/16px "Times New Roman", Times, serif; }
+    .serif14 { font: 400 14px/20px "Times New Roman", Times, serif; }
+    .serif16 { font: 400 16px/22px "Times New Roman", Times, serif; }
+    .bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .large { margin-top: 26px; font: 400 28px/36px "Times New Roman", Times, serif; }
+  </style>
+</head>
+<body>
+  <header><h1>Windows font comparison</h1><span class="profile" id="profile"></span></header>
+  <main>
+    <section>
+      <h2>Sans — dark background</h2>
+      <div class="row"><span class="label">12 / 400</span><span class="sans12">The quick brown fox jumps over the lazy dog.</span></div>
+      <div class="row"><span class="label">14 / 400</span><span class="sans14">Recommended &nbsp; More &nbsp; Settings</span></div>
+      <div class="row"><span class="label">14 / 600</span><span class="sans14 bold">Recommended</span></div>
+      <div class="row"><span class="label">16 / 400</span><span class="sans16">Windows File Explorer &amp; Documents</span></div>
+      <div class="row"><span class="label">16 italic</span><span class="sans16 italic">ClearType on light background</span></div>
+      <h3>Serif — dark background</h3>
+      <div class="row"><span class="label">12 / 400</span><span class="serif12">The quick brown fox jumps over the lazy dog.</span></div>
+      <div class="row"><span class="label">14 / 400</span><span class="serif14">Recommended &nbsp; More &nbsp; Settings</span></div>
+      <div class="row"><span class="label">14 / 700</span><span class="serif14 bold">Recommended</span></div>
+      <div class="row"><span class="label">16 / 400</span><span class="serif16">Windows File Explorer &amp; Documents</span></div>
+      <div class="large">Il1| MW@ agy &nbsp; 0123456789</div>
+    </section>
+    <section class="light">
+      <h2>Sans — light background</h2>
+      <div class="row"><span class="label">12 / 400</span><span class="sans12">The quick brown fox jumps over the lazy dog.</span></div>
+      <div class="row"><span class="label">14 / 400</span><span class="sans14">Recommended &nbsp; More &nbsp; Settings</span></div>
+      <div class="row"><span class="label">14 / 600</span><span class="sans14 bold">Recommended</span></div>
+      <div class="row"><span class="label">16 / 400</span><span class="sans16">Windows File Explorer &amp; Documents</span></div>
+      <div class="row"><span class="label">16 italic</span><span class="sans16 italic">ClearType on light background</span></div>
+      <h3>Serif — light background</h3>
+      <div class="row"><span class="label">12 / 400</span><span class="serif12">The quick brown fox jumps over the lazy dog.</span></div>
+      <div class="row"><span class="label">14 / 400</span><span class="serif14">Recommended &nbsp; More &nbsp; Settings</span></div>
+      <div class="row"><span class="label">14 / 700</span><span class="serif14 bold">Recommended</span></div>
+      <div class="row"><span class="label">16 / 400</span><span class="serif16">Windows File Explorer &amp; Documents</span></div>
+      <div class="large">Il1| MW@ agy &nbsp; 0123456789</div>
+    </section>
+  </main>
+  <script>
+    const profile = new URLSearchParams(location.search).get('profile') || 'win11';
+    document.getElementById('profile').textContent = `Profile: ${profile} · DPR ${window.devicePixelRatio} · opaque reference surfaces`;
+  </script>
+</body>
+</html>
